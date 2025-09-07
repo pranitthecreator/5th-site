@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Madness Counter</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+  }
+  h1 {
+    font-size: 4rem;
+    margin: 0;
+  }
+  p {
+    font-size: 1.5rem;
+    margin: 15px 0;
+  }
+  button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    margin-top: 20px;
+    cursor: pointer;
+    background: #ff3f6c;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    transition: transform 0.2s;
+  }
+  button:hover {
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+  <h1 id="counter">0</h1>
+  <p>People are taking the challenge right now!</p>
+  <button onclick="goToDare()">Take the Next Challenge</button>
+
+<script>
+  // Initial counter value
+  let counter = Math.floor(Math.random() * 10000) + 15000;
+  const counterEl = document.getElementById("counter");
+
+  // Increment counter every second (simulated live)
+  setInterval(() => {
+    counter += Math.floor(Math.random() * 15); // small random increment
+    counterEl.textContent = counter.toLocaleString();
+  }, 1000);
+
+  // Loop back to Site 1 (Dare Choices) - replace with actual link later
+  function goToDare() {
+    window.location.href = "https://YOUR_SITE1_LINK_HERE"; 
+  }
+</script>
+
+</body>
+</html>
